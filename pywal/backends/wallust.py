@@ -26,7 +26,6 @@ def adjust(cols, light, **kwargs):
         cols16 = kwargs["c16"]
     else:
         cols16 = False
-    cols.sort(key=util.rgb_to_yiq)
     raw_colors = [*cols[8:], *cols[8:]]
     raw_colors[0] = util.darken_color(cols[0], 0.80)
 
