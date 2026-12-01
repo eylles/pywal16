@@ -26,8 +26,11 @@ def adjust(cols, light, **kwargs):
         cols16 = kwargs["c16"]
     else:
         cols16 = False
-    raw_colors = [*cols[8:], *cols[8:]]
-    raw_colors[0] = util.darken_color(cols[0], 0.80)
+    raw_colors = [*cols[0:]]
+    raw_colors[1] = util.foxify_color(raw_colors[1],   1.75)
+    raw_colors[1] = util.saturate_color(raw_colors[1], 0.85)
+    raw_colors[9] = util.foxify_color(raw_colors[9],   1.75)
+    raw_colors[9] = util.saturate_color(raw_colors[9], 0.85)
 
     return colors.generic_adjust(raw_colors, light, c16=cols16)
 
