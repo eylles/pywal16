@@ -93,6 +93,22 @@ def get_seed_color(colors, mode="accent"):
         return colors[2]
 
 
+def semantize_palette(colors, mode="accent"):
+    """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
+    seed_hex = get_seed_color(colors, mode)
+    h, s, v = util.hex_to_hsv(seed_hex)
+    base_slot = detect_ansi_slot(h)
+    hue_offset = h - ANSI_HUES[base_slot]
+
+    for slot, target_base_hue in ANSI_HUES.items():
+        shifted_h = (target_base_hue + hue_offset) % 1.0
+        new_hex = util.hsv_to_hex(shifted_h, s, v)
+        colors[slot] = new_hex
+        colors[slot + 8] = new_hex
+
+    return colors
+
+
 def get_color_names_list(colors_dict):
     ret_list = []
     # detect dict type
