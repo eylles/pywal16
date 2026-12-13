@@ -85,6 +85,14 @@ def detect_ansi_slot(hue):
     return min(ANSI_HUES, key=lambda slot: circular_dist(hue, ANSI_HUES[slot]))
 
 
+def get_seed_color(colors, mode="accent"):
+    """Select or compute the seed hex color from colors[1..6]."""
+    if mode == "accent":
+        return colors[4]
+    if mode == "alternate":
+        return colors[2]
+
+
 def get_color_names_list(colors_dict):
     ret_list = []
     # detect dict type
