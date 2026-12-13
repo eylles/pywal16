@@ -92,6 +92,12 @@ def get_seed_color(colors, mode="accent"):
     if mode == "alternate":
         return colors[2]
 
+    shades = colors[1:7]
+    rgbs = [util.hex_to_rgb(c) for c in shades]
+    if mode == "average":
+        avg = tuple(int(sum(ch[i] for ch in rgbs) / 6) for i in range(3))
+        return util.rgb_to_hex(avg)
+
 
 def semantize_palette(colors, mode="accent"):
     """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
