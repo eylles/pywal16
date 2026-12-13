@@ -261,6 +261,14 @@ def generic_adjust(colors, light, **kwargs):
     else:
         cols16 = False
 
+    if "semantize" in kwargs:
+        semantize = kwargs["semantize"]
+    else:
+        semantize = False
+
+    if semantize:
+        colors = semantize_palette(colors, semantize)
+
     if light:
         for color in colors:
             color = util.saturate_color(color, 0.60)
