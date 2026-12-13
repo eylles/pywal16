@@ -76,6 +76,15 @@ ANSI_HUES = {
 }
 
 
+def detect_ansi_slot(hue):
+    """Return the ANSI slot (1..6) whose canonical hue is closest to `hue`."""
+    def circular_dist(h1, h2):
+        d = abs(h1 - h2) % 1.0
+        return min(d, 1.0 - d)
+
+    return min(ANSI_HUES, key=lambda slot: circular_dist(hue, ANSI_HUES[slot]))
+
+
 def get_color_names_list(colors_dict):
     ret_list = []
     # detect dict type
