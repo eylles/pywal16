@@ -65,6 +65,17 @@ def colors_to_dict(colors, img):
     }
 
 
+# Standard ANSI hue centers in [0.0, 1.0] for color1..color6
+ANSI_HUES = {
+    1: 0.0,        # Red     (0°)
+    2: 2.0 / 6.0,  # Green   (120°)
+    3: 1.0 / 6.0,  # Yellow  (60°)
+    4: 4.0 / 6.0,  # Blue    (240°)
+    5: 5.0 / 6.0,  # Magenta (300°)
+    6: 3.0 / 6.0,  # Cyan    (180°)
+}
+
+
 def get_color_names_list(colors_dict):
     ret_list = []
     # detect dict type
