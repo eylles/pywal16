@@ -278,7 +278,9 @@ def shade_16(colors, light, cols16):
 def generic_adjust(colors, light, **kwargs):
     """Generic color adjustment for themers.
     :keyword-args:
-    -    c16 - [ "lighten" | "darken" ]
+    -    c16 - [ "lighten" | "darken" | "dual" |
+                 "foxify-lighten" | "foxify-darken" | "foxify-dual" ]
+    -    semantize - [ "accent" | "alternate" | "average" | "mean" | "median" ]
     """
     if "c16" in kwargs:
         cols16 = kwargs["c16"]

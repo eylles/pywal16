@@ -28,7 +28,8 @@ def gen_colors(img):
 def adjust(cols, light, **kwargs):
     """Create palette.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     return colors.generic_adjust(cols, light, **kwargs)
 
@@ -36,7 +37,8 @@ def adjust(cols, light, **kwargs):
 def get(img, light=False, **kwargs):
     """Get colorscheme.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     if not shutil.which("okthief"):
         logging.error("okthief wasn't found on your system.")

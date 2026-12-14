@@ -125,7 +125,8 @@ def adjust(cols, light, **kwargs):
     """Adjust the generated colors and store them in a dict that
     we will later save in json format.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     raw_colors = cols[:1] + cols[8:16] + cols[8:-1]
 
@@ -135,7 +136,8 @@ def adjust(cols, light, **kwargs):
 def get(img, light=False, **kwargs):
     """Get colorscheme.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     colors = gen_colors(img)
     # it is possible we could have picked garbage data
