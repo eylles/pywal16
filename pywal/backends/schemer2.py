@@ -20,7 +20,8 @@ def gen_colors(img):
 def adjust(cols, light, **kwargs):
     """Create palette.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     cols.sort(key=util.rgb_to_yiq)
     raw_colors = [*cols[8:], *cols[8:]]
@@ -32,7 +33,8 @@ def adjust(cols, light, **kwargs):
 def get(img, light=False, **kwargs):
     """Get colorscheme.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     if not shutil.which("schemer2"):
         logging.error("Schemer2 wasn't found on your system.")

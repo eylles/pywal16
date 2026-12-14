@@ -27,7 +27,8 @@ def gen_colors(img):
 def adjust(cols, light, **kwargs):
     """Create palette.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     raw_colors = [cols[0], *cols, "#FFFFFF", "#000000", *cols, "#FFFFFF"]
     raw_colors[0] = util.darken_color(cols[0], 0.80)
@@ -38,7 +39,8 @@ def adjust(cols, light, **kwargs):
 def get(img, light=False, **kwargs):
     """Get colorscheme.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     """
     cols = gen_colors(img)
 
