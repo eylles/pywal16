@@ -123,6 +123,19 @@ def get_args():
     )
 
     arg.add_argument(
+        "--semantize",
+        metavar="method",
+        required=False,
+        nargs="?",
+        default=False,
+        const="accent",
+        choices=["accent", "alternate", "average", "mean", "median"],
+        help="Semantize ANSI colors from a seed color: "
+             '"accent", "alternate", "average", "mean", or "median" '
+             "default: accent",
+    )
+
+    arg.add_argument(
         "--cols16",
         metavar="method",
         required=False,
