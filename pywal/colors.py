@@ -98,6 +98,21 @@ def get_seed_color(colors, mode="accent"):
         avg = tuple(int(sum(ch[i] for ch in rgbs) / 6) for i in range(3))
         return util.rgb_to_hex(avg)
 
+    if mode == "mean":
+        # Circular mean on hue + arithmetic mean on S and V
+        import math
+        hsvs = [util.hex_to_hsv(c) for c in shades]
+        sin_sum = sum(math.sin(h * 2 * math.pi) for h, _, _ in hsvs)
+        cos_sum = sum(math.cos(h * 2 * math.pi) for h, _, _ in hsvs)
+        mean_h = (math.atan2(sin_sum, cos_sum) / (2 * math.pi)) % 1.0
+        mean_s = sum(s for _, s, _ in hsvs) / 6.0
+        mean_v = sum(v for _, _, v in hsvs) / 6.0
+        return util.hsv_to_hex(mean_h, mean_s, mean_v)
+
+    if mode == "median":
+        sorted_shades = sorted(shades, key=util.rgb_to_yiq)
+        return sorted_shades[len(sorted_shades) // 2]
+
 
 def semantize_palette(colors, mode="accent"):
     """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
