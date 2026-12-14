@@ -113,6 +113,9 @@ def get_seed_color(colors, mode="accent"):
         sorted_shades = sorted(shades, key=util.rgb_to_yiq)
         return sorted_shades[len(sorted_shades) // 2]
 
+    # fallback seed to accent if somehow mode was not one of the above
+    return colors[4]
+
 
 def semantize_palette(colors, mode="accent"):
     """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
