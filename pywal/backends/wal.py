@@ -127,13 +127,9 @@ def adjust(cols, light, **kwargs):
     :keyword-args:
     -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
     """
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
     raw_colors = cols[:1] + cols[8:16] + cols[8:-1]
 
-    return colors.generic_adjust(raw_colors, light, c16=cols16)
+    return colors.generic_adjust(raw_colors, light, **kwargs)
 
 
 def get(img, light=False, **kwargs):
@@ -141,13 +137,9 @@ def get(img, light=False, **kwargs):
     :keyword-args:
     -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
     """
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
     colors = gen_colors(img)
     # it is possible we could have picked garbage data
     garbage = "# Image"
     if garbage in colors:
         colors.remove(garbage)
-    return adjust(colors, light, c16=cols16)
+    return adjust(colors, light, **kwargs)
