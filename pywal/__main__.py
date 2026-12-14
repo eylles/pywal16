@@ -336,7 +336,12 @@ def parse_args(parser):
         )
 
     if args.theme:
-        colors_plain = theme.file(args.theme, args.l, c16=args.cols16, semantize=args.semantize)
+        colors_plain = theme.file(
+            args.theme,
+            args.l,
+            c16=args.cols16,
+            semantize=args.semantize
+        )
         if args.i:
             colors_plain["wallpaper"] = args.i
 
