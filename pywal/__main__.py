@@ -332,6 +332,7 @@ def parse_args(parser):
             sat=args.saturate,
             c16=args.cols16,
             cst=args.contrast,
+            semantize=args.semantize,
         )
 
     if args.theme:
@@ -351,6 +352,7 @@ def parse_args(parser):
             sat=args.saturate,
             c16=args.cols16,
             cst=args.contrast,
+            semantize=args.semantize,
         )
 
     if args.b:
