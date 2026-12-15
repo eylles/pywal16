@@ -485,68 +485,21 @@ def cache_fname(img, backend, light, cache_dir, sat="", **kwargs):
     file_name = re.sub("[/|\\|.]", "_", img)
     file_size = os.path.getsize(img)
 
-    if cols16 and contrast:
-        file_parts = [
-            file_name,
-            color_num,
-            cols16,
-            color_type,
-            backend,
-            sat,
-            contrast,
-            file_size,
-            __cache_version__,
-        ]
-        return [
-            cache_dir,
-            "schemes",
-            "%s_%s_%s_%s_%s_%s_%s_%s_%s.json" % (*file_parts,),
-        ]
-    if cols16 and (not contrast):
-        file_parts = [
-            file_name,
-            color_num,
-            cols16,
-            color_type,
-            backend,
-            sat,
-            file_size,
-            __cache_version__,
-        ]
-        return [
-            cache_dir,
-            "schemes",
-            "%s_%s_%s_%s_%s_%s_%s_%s.json" % (*file_parts,),
-        ]
-    if (not cols16) and contrast:
-        file_parts = [
-            file_name,
-            color_type,
-            backend,
-            sat,
-            contrast,
-            file_size,
-            __cache_version__,
-        ]
-        return [
-            cache_dir,
-            "schemes",
-            "%s_%s_%s_%s_%s_%s_%s.json" % (*file_parts,),
-        ]
-    else:
-        file_parts = [
-            file_name,
-            color_type,
-            backend,
-            sat,
-            file_size,
-            __cache_version__,
-        ]
-        return [
-            cache_dir,
-            "schemes",
-            "%s_%s_%s_%s_%s_%s.json" % (*file_parts,),
-        ]
+    file_parts = [file_name]
+    if cols16:
+        file_parts.extend([color_num, cols16])
+    if semantize:
+        file_parts.extend(["semantize", semantize])
+    file_parts.extend([color_type, backend, sat])
+    if contrast:
+        file_parts.append(contrast)
+    file_parts.extend([file_size, __cache_version__])
+
+    return [
+        cache_dir,
+        "schemes",
+        "%s.json" % "_".join(str(part) for part in file_parts),
+    ]
 
 
 def get_backend(backend):
