@@ -282,15 +282,8 @@ def generic_adjust(colors, light, **kwargs):
                  "foxify-lighten" | "foxify-darken" | "foxify-dual" ]
     -    semantize - [ "accent" | "alternate" | "average" | "mean" | "median" ]
     """
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
-
-    if "semantize" in kwargs:
-        semantize = kwargs["semantize"]
-    else:
-        semantize = False
+    cols16 = kwargs.get("c16", False)
+    semantize = kwargs.get("semantize", False)
 
     if semantize:
         colors = semantize_palette(colors, semantize)
@@ -480,18 +473,14 @@ def binary_luminance_adjust(
 def cache_fname(img, backend, light, cache_dir, sat="", **kwargs):
     """Create the cache file name.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     -    cst: palette contrast ratio - float
     """
     color_type = "light" if light else "dark"
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
-    if "cst" in kwargs:
-        contrast = kwargs["cst"]
-    else:
-        contrast = False
+    cols16 = kwargs.get("c16", False)
+    contrast = kwargs.get("cst", False)
+    semantize = kwargs.get("semantize", False)
     color_num = "16" if cols16 else "9"
     file_name = re.sub("[/|\\|.]", "_", img)
     file_size = os.path.getsize(img)
@@ -594,17 +583,13 @@ def get(
 ):
     """Generate a palette.
     :keyword-args:
-    -    c16: use 16 colors through specified method - [ "lighten" | "darken" ]
+    -    c16: use 16 colors through specified method
+    -    semantize: modify palette to have semantic meaning
     -    cst: apply contrast ratio to palette        - float
     """
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
-    if "cst" in kwargs:
-        contrast = kwargs["cst"]
-    else:
-        contrast = ""
+    cols16 = kwargs.get("c16", False)
+    contrast = kwargs.get("cst", "")
+    semantize = kwargs.get("semantize", False)
 
     # home_dylan_img_jpg_backend_1.2.2.json
     if not contrast or contrast == "":
@@ -641,7 +626,7 @@ def get(
 
         logging.info("Using %s backend.", backend)
         backend = sys.modules["pywal.backends.%s" % backend]
-        colors = getattr(backend, "get")(img, light, c16=cols16)
+        colors = getattr(backend, "get")(img, light, **kwargs)
 
         # Post-processing steps from command-line arguments
         colors = saturate_colors(colors, sat)
