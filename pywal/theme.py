@@ -171,6 +171,12 @@ def file(input_file, light=False, **kwargs):
             os.path.join(CACHE_DIR, "last_used_theme"),
         )
         r_theme = parse(theme_file)
+        if semantize:
+            logging.info("Semantizing theme colors using %s.", semantize)
+            col_list = [r_theme["colors"][f"color{i}"] for i in range(16)]
+            col_list = colors.semantize_palette(col_list, semantize)
+            for i in range(16):
+                r_theme["colors"][f"color{i}"] = col_list[i]
         if cols16:
             if r_theme["colors"]["color1"] == r_theme["colors"]["color9"]:
                 logging.info("requested theme uses 9 shades, converting to 16")
