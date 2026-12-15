@@ -545,16 +545,13 @@ def get(
     semantize = kwargs.get("semantize", False)
 
     # home_dylan_img_jpg_backend_1.2.2.json
-    if not contrast or contrast == "":
-        cache_name = cache_fname(
-            img, backend, light, cache_dir, sat,
-            c16=cols16
-        )
-    else:
-        cache_name = cache_fname(
-            img, backend, light, cache_dir, sat,
-            c16=cols16, cst=float(contrast)
-        )
+    cache_kwargs = {"c16": cols16, "semantize": semantize}
+    if contrast and contrast != "":
+        cache_kwargs["cst"] = float(contrast)
+
+    cache_name = cache_fname(
+        img, backend, light, cache_dir, sat, **cache_kwargs
+    )
 
     cache_file = os.path.join(*cache_name)
 
