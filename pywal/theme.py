@@ -133,10 +133,8 @@ def get_random_theme_user():
 
 def file(input_file, light=False, **kwargs):
     """Import colorscheme from json file."""
-    if "c16" in kwargs:
-        cols16 = kwargs["c16"]
-    else:
-        cols16 = False
+    cols16 = kwargs.get("c16", False)
+    semantize = kwargs.get("semantize", False)
 
     util.create_dir(os.path.join(CONF_DIR, "colorschemes/light/"))
     util.create_dir(os.path.join(CONF_DIR, "colorschemes/dark/"))
