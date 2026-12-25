@@ -41,7 +41,8 @@ class TestGenColors(unittest.TestCase):
         self.assertEqual(len(result["checksum"]), 32)
 
     def test_semantize_modes(self):
-        """> Semantize palette across all modes without altering 0, 7, 8, 15."""
+        """> Semantize palette across all modes without altering 0, 7, 8, 15.
+        """
         modes = ("accent", "alternate", "average", "mean", "median", "reorder")
         with tempfile.TemporaryDirectory() as cache:
             base = colors.get("tests/test_files/test.jpg", cache_dir=cache)
@@ -64,7 +65,8 @@ class TestGenColors(unittest.TestCase):
                         )
 
     def test_semantize_reorder_mapping(self):
-        """> Reorder places scrambled primary hues into their canonical ANSI slots."""
+        """> Reorder places scrambled primary hues
+        into their canonical ANSI slots."""
         scrambled = [
             "#101010",  # 0: bg
             "#00ffff",  # 1 -> should move to 6 (cyan)
@@ -94,11 +96,17 @@ class TestGenColors(unittest.TestCase):
                 semantize="accent",
                 c16="darken",
             )
-            self.assertNotEqual(result["colors"]["color1"], result["colors"]["color9"])
+            self.assertNotEqual(
+                    result["colors"]["color1"], result["colors"]["color9"]
+                    )
 
-        themed = theme.file("tests/test_files/test_file.json", semantize="reorder")
+        themed = theme.file(
+                "tests/test_files/test_file.json", semantize="reorder"
+                )
         self.assertEqual(themed["colors"]["color0"], "#1F211E")
-        self.assertEqual(themed["colors"]["color1"], themed["colors"]["color9"])
+        self.assertEqual(
+                themed["colors"]["color1"], themed["colors"]["color9"]
+                )
 
 
 if __name__ == "__main__":

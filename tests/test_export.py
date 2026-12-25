@@ -72,7 +72,9 @@ class TestParser(unittest.TestCase):
         result = export.Parser.parse_name("func_name(arg1, arg2)", 0)
         self.assertEqual(result, ("func_name", 9))
 
-        result = export.Parser.parse_name("  spacing_not_allowed  (arg1, arg2)", 0)
+        result = export.Parser.parse_name(
+                "  spacing_not_allowed  (arg1, arg2)", 0
+                )
         self.assertIsNone(result)
 
         result = export.Parser.parse_name("123invalid(arg1, arg2)", 0)
@@ -113,7 +115,9 @@ class TestParser(unittest.TestCase):
 
     def test_parse_marker(self):
         """> Test parsing markers."""
-        result = export.Parser.parse_marker("color0.func_name(1, 2).func2().rgb")
+        result = export.Parser.parse_marker(
+                "color0.func_name(1, 2).func2().rgb"
+                )
         self.assertEqual(
             result,
             (
