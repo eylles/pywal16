@@ -79,6 +79,17 @@ class TestUtil(unittest.TestCase):
         result = util.rgb_to_hex((152, 174, 194))
         self.assertEqual(result, "#98aec2")
 
+    def test_hex_to_hsv(self):
+        """> Convert #ff0000 to HSV."""
+        result = util.hex_to_hsv("#ff0000")
+        self.assertEqual(result, (0.0, 1.0, 1.0))
+
+    def test_hsv_to_hex(self):
+        """> Convert HSV to HEX with hue wrap-around."""
+        self.assertEqual(util.hsv_to_hex(0.0, 1.0, 1.0), "#ff0000")
+        self.assertEqual(util.hsv_to_hex(1.0, 1.0, 1.0), "#ff0000")
+        self.assertEqual(util.hsv_to_hex(2.0 / 6.0, 1.0, 1.0), "#00ff00")
+
     def test_darken_color(self):
         """> Darken #ffffff by 0.25."""
         result = util.darken_color("#ffffff", 0.25)
