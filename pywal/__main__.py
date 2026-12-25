@@ -129,9 +129,11 @@ def get_args():
         nargs="?",
         default=False,
         const="accent",
-        choices=["accent", "alternate", "average", "mean", "median"],
+        choices=["accent", "alternate", "average", "mean", "median",
+                 "reorder"],
         help="Semantize ANSI colors from a seed color: "
-             '"accent", "alternate", "average", "mean", or "median" '
+             '"accent", "alternate", "average", "mean",'
+             ' "median", or "reorder" '
              "default: accent",
     )
 
