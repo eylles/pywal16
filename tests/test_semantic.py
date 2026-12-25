@@ -18,9 +18,12 @@ WALLPAPER = str(Path(__file__).with_name("test_files") / "test.png")
 class TestSemanticBackend(unittest.TestCase):
     """Test Pywal's public palette and dependency error."""
 
-    @unittest.skipUnless(importlib.util.find_spec("wal_semantic"), "requires wal-semantic")
+    @unittest.skipUnless(
+            importlib.util.find_spec("wal_semantic"), "requires wal-semantic"
+            )
     def test_exports_the_semantic_palette_in_both_modes(self):
-        """Pywal keeps the 16 slots and special colors without re-shading them."""
+        """Pywal keeps the 16 slots and special
+        colors without re-shading them."""
         import wal_semantic
 
         with tempfile.TemporaryDirectory() as cache, patch.dict(os.environ):
@@ -38,7 +41,8 @@ class TestSemanticBackend(unittest.TestCase):
                     })
 
     def test_missing_dependency_does_not_fall_back_to_wal(self):
-        """A Python process without site packages exits with an installation hint."""
+        """A Python process without site packages
+        exits with an installation hint."""
         with tempfile.TemporaryDirectory() as cache:
             result = subprocess.run(
                 [sys.executable, "-S", "-c",
