@@ -149,6 +149,9 @@ def reorder_palette(colors):
 
 def semantize_palette(colors, mode="accent"):
     """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
+    if mode == "reorder":
+        return reorder_palette(colors)
+
     seed_hex = get_seed_color(colors, mode)
     h, s, v = util.hex_to_hsv(seed_hex)
     base_slot = detect_ansi_slot(h)
@@ -310,7 +313,8 @@ def generic_adjust(colors, light, **kwargs):
     :keyword-args:
     -    c16 - [ "lighten" | "darken" | "dual" |
                  "foxify-lighten" | "foxify-darken" | "foxify-dual" ]
-    -    semantize - [ "accent" | "alternate" | "average" | "mean" | "median" ]
+    -    semantize - [ "accent" | "alternate" | "average" | "mean"
+                      | "median" | "reorder" ]
     """
     cols16 = kwargs.get("c16", False)
     semantize = kwargs.get("semantize", False)
