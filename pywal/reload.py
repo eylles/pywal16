@@ -77,8 +77,10 @@ def polybar():
 
 def yasb():
     """Reload yasb colors."""
-    if shutil.which("yasb.exe") and "yasb.exe" in subprocess.run(["tasklist"], capture_output=True, text=True).stdout:
+    if shutil.which("yasb.exe") and "yasb.exe" in subprocess.run(
+            ["tasklist"], capture_output=True, text=True).stdout:
         subprocess.Popen(["yasbc", "reload", "-s"])
+
 
 def sway():
     """Reload sway colors."""

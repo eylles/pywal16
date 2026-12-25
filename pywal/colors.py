@@ -148,7 +148,8 @@ def reorder_palette(colors):
 
 
 def semantize_palette(colors, mode="accent"):
-    """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
+    """Replace colors[1..6] (and duplicate to 9..14)
+    via geometric hue rotation."""
     logging.info("semantizing palette with %s method.", mode)
     if mode == "reorder":
         return reorder_palette(colors)
