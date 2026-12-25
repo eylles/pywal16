@@ -19,6 +19,8 @@ wal \- Generate colorschemes on the fly
 or
 .IR theme_name ]
 .RB [ --iterative ]
+.RB [ --semantize
+.IR [method] ]
 .RB [ --cols16
 .IR [method] ]
 .RB [ --recursive ]
@@ -83,6 +85,28 @@ Which colorscheme file to use. Use 'wal \-\-theme' to list builtin and user them
 .TP
 .BI "\-\-iterative "
 When pywal is given a directory as input and this flag is used: Go through the images in order instead of shuffled.
+
+.TP
+.BI "\-\-semantize " method
+Create a color palette with semantic color meanings, this will use one of the following methods
+.IR accent
+,
+.IR alternate
+,
+.IR average
+,
+.IR mean
+,
+.IR median
+or
+.IR reorder
+the first 5 methods are geometric color generation that uses one color as seed, accent uses the color index 4 while
+alternate uses the color index 2, meanwhile average, mean and median use the average, the mean and the median of
+the colors from idexes 1 to 6 as seed for the geometric generation, reorder simply does a best effort to change
+the order of the colors to their closest semantic meaning.
+
+default:
+.IR accent
 
 .TP
 .BI "\-\-cols16 " method
