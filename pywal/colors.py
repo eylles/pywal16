@@ -117,6 +117,36 @@ def get_seed_color(colors, mode="accent"):
     return colors[4]
 
 
+def reorder_palette(colors):
+    """Best-effort reorder of colors[1..6] (and 9..14)
+    to their closest ANSI hue slots."""
+    shades = colors[1:7]
+    hues = [util.hex_to_hsv(c)[0] for c in shades]
+
+    def circular_dist(h1, h2):
+        d = abs(h1 - h2) % 1.0
+        return min(d, 1.0 - d)
+
+    pairs = sorted(
+        (circular_dist(hues[i], target_h), i, slot)
+        for slot, target_h in ANSI_HUES.items()
+        for i in range(6)
+    )
+
+    assigned_slots = set()
+    used_indices = set()
+    for _, idx, slot in pairs:
+        if slot not in assigned_slots and idx not in used_indices:
+            assigned_slots.add(slot)
+            used_indices.add(idx)
+            colors[slot] = shades[idx]
+            colors[slot + 8] = shades[idx]
+            if len(assigned_slots) == 6:
+                break
+
+    return colors
+
+
 def semantize_palette(colors, mode="accent"):
     """Replace colors[1..6] (and duplicate to 9..14) via geometric hue rotation."""
     seed_hex = get_seed_color(colors, mode)
