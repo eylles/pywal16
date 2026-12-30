@@ -292,6 +292,7 @@ def get_export_type(export_type: str):
         "tty": "colors-tty.sh",
         "vscode": "colors-vscode.json",
         "waybar": "colors-waybar.css",
+        "witty": "ghostty.conf",
         "polybar": "colors-polybar",
         "xresources": "colors.Xresources",
         "haskell": "Colors.hs",

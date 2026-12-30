@@ -98,6 +98,12 @@ def waybar():
         util.disown(["pkill", "-x", "-USR2", "waybar"])
 
 
+def witty():
+    """Reload witty colors."""
+    if shutil.which("witty") and util.get_pid("witty"):
+        util.disown(["pkill", "-x", "-USR2", "witty"])
+
+
 def colors(cache_dir=CACHE_DIR):
     """Reload colors. (Deprecated)"""
     sequences = os.path.join(cache_dir, "sequences")
@@ -137,6 +143,7 @@ def env(xrdb_file=None, tty_reload=True):
     yasb()
     nvim()
     waybar()
+    witty()
     termux()
     mako()
     firefox()

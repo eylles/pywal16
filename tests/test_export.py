@@ -54,6 +54,15 @@ class TestExportColors(unittest.TestCase):
         self.is_file(tmp_file)
         self.is_file_contents(tmp_file, "    --background: #1F211E;")
 
+    def test_witty_template(self):
+        """> Test witty export reuses ghostty.conf template."""
+        tmp_file = os.path.join(TMP_DIR, "test-witty.conf")
+        export.color(COLORS, "witty", tmp_file)
+
+        self.is_file(tmp_file)
+        content = util.read_file(tmp_file)
+        self.assertIn("background = 1F211E", content)
+
 
 class TestParser(unittest.TestCase):
     """Test the Parser class."""
