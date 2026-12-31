@@ -548,16 +548,18 @@ def get_backend(backend):
     return backend
 
 
-def palette():
-    """Generate a palette from the colors."""
+def palette(colors=None):
+    """Show the current terminal palette or a proposed color palette."""
     for i in range(0, 16):
         if i % 8 == 0:
             print()
 
-        if i > 7:
-            i = "8;5;%s" % i
+        if colors is None:
+            code = "4%s" % (i if i <= 7 else "8;5;%s" % i)
+        else:
+            code = "48;2;%s;%s;%s" % util.hex_to_rgb(colors[f"color{i}"])
 
-        print("\033[4%sm%s\033[0m" % (i, " " * (80 // 20)), end="")
+        print("\033[%sm%s\033[0m" % (code, " " * (80 // 20)), end="")
 
     print("\n")
 
@@ -568,6 +570,8 @@ def get(
     backend="wal",
     cache_dir=CACHE_DIR,
     sat="",
+    *,
+    save_last_used=True,
     **kwargs,
 ):
     """Generate a palette.
@@ -595,7 +599,7 @@ def get(
     if os.path.isfile(cache_file) and theme.parse(cache_file)[
         "checksum"
     ] == util.get_img_checksum(img):
-        colors = theme.file(cache_file)
+        colors = theme.file(cache_file, save_last_used=save_last_used)
         logging.info("Found cached colorscheme.")
 
     else:
