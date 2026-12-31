@@ -91,7 +91,10 @@ def get_next_image(img_dir, recursive):
     return os.path.join(img_dir if not recursive else "", image)
 
 
-def get(img, cache_dir=CACHE_DIR, iterative=False, recursive=False):
+def get(
+    img, cache_dir=CACHE_DIR, iterative=False, recursive=False,
+    save_wallpaper=True,
+):
     """Validate image input."""
     if os.path.isfile(img):
         wal_img = img
@@ -110,7 +113,8 @@ def get(img, cache_dir=CACHE_DIR, iterative=False, recursive=False):
     wal_img = os.path.abspath(wal_img)
 
     # Cache the image file path.
-    util.save_file(wal_img, os.path.join(cache_dir, "wal"))
+    if save_wallpaper:
+        util.save_file(wal_img, os.path.join(cache_dir, "wal"))
 
     logging.info("Using image \033[1;37m%s\033[0m.", os.path.basename(wal_img))
     return wal_img

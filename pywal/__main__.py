@@ -165,7 +165,7 @@ def get_args():
     arg.add_argument(
         "--preview",
         action="store_true",
-        help="Print the current color palette.",
+        help="Print the current color palette, or preview a new one without applying it.",
     )
 
     arg.add_argument(
@@ -271,6 +271,12 @@ def parse_args_exit(parser):
         parser.exit(0, "wal %s\n" % __version__)
 
     if args.preview:
+        if (
+            (args.i or args.theme or args.R or args.w)
+            and args.theme != "list_themes"
+            and args.backend != "list_backends"
+        ):
+            return
         print("Current colorscheme:", sep="")
         colors.palette()
         sys.exit(0)
@@ -323,7 +329,10 @@ def parse_args(parser):
 
     if args.i and not args.theme:
         image_file = image.get(
-            args.i, iterative=args.iterative, recursive=args.recursive
+            args.i,
+            iterative=args.iterative,
+            recursive=args.recursive,
+            save_wallpaper=not args.preview,
         )
         colors_plain = colors.get(
             image_file,
@@ -333,6 +342,7 @@ def parse_args(parser):
             c16=args.cols16,
             cst=args.contrast,
             semantize=args.semantize,
+            save_last_used=not args.preview,
         )
 
     if args.theme:
@@ -340,13 +350,17 @@ def parse_args(parser):
             args.theme,
             args.l,
             c16=args.cols16,
-            semantize=args.semantize
+            semantize=args.semantize,
+            save_last_used=not args.preview,
         )
         if args.i:
             colors_plain["wallpaper"] = args.i
 
     if args.R:
-        colors_plain = theme.file(os.path.join(CACHE_DIR, "colors.json"))
+        colors_plain = theme.file(
+            os.path.join(CACHE_DIR, "colors.json"),
+            save_last_used=not args.preview,
+        )
 
     if args.w:
         cached_wallpaper = util.read_file(os.path.join(CACHE_DIR, "wal"))
@@ -358,6 +372,7 @@ def parse_args(parser):
             c16=args.cols16,
             cst=args.contrast,
             semantize=args.semantize,
+            save_last_used=not args.preview,
         )
 
     if args.b:
@@ -369,6 +384,11 @@ def parse_args(parser):
         args.fg = "#%s" % (args.fg.strip("#"))
         colors_plain["special"]["foreground"] = args.fg
         colors_plain["colors"]["color15"] = args.fg
+
+    if args.preview:
+        print("Preview colorscheme:")
+        colors.palette(colors_plain["colors"])
+        return
 
     if not args.n:
         wallpaper.change(colors_plain["wallpaper"])
@@ -417,6 +437,8 @@ def main():
 
     parse_args_exit(parser)
     parse_args(parser)
+    if args.preview:
+        return
     donation.donation_message()
     eastereggs.eemsg()
 

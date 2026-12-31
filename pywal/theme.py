@@ -131,7 +131,7 @@ def get_random_theme_user():
     return themes[0]
 
 
-def file(input_file, light=False, **kwargs):
+def file(input_file, light=False, *, save_last_used=True, **kwargs):
     """Import colorscheme from json file."""
     cols16 = kwargs.get("c16", False)
     semantize = kwargs.get("semantize", False)
@@ -164,12 +164,15 @@ def file(input_file, light=False, **kwargs):
     # Parse the theme file.
     if os.path.isfile(theme_file):
         logging.info(
-            "Set theme to \033[1;37m%s\033[0m.", os.path.basename(theme_file)
-        )
-        util.save_file(
+            "%s \033[1;37m%s\033[0m.",
+            "Set theme to" if save_last_used else "Read theme",
             os.path.basename(theme_file),
-            os.path.join(CACHE_DIR, "last_used_theme"),
         )
+        if save_last_used:
+            util.save_file(
+                os.path.basename(theme_file),
+                os.path.join(CACHE_DIR, "last_used_theme"),
+            )
         r_theme = parse(theme_file)
         if semantize:
             logging.info("Semantizing theme colors using %s.", semantize)
